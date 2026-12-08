@@ -3,9 +3,13 @@ import { useState } from "react"
 import "./chatinput.css"
 
 
-export const Chatinput = () => {
+export const Chatinput = ({onSend}) => {
 
     const [input , setInput]= useState("")
+
+    const inputHandler = ()=>{
+        onSend(input)
+    }
   return (
 
 
@@ -18,7 +22,7 @@ export const Chatinput = () => {
         onChange={(e)  => setInput(e.target.value)}
       />
 
-      <button>
+      <button onClick={inputHandler}>
         ↑
       </button>
 
