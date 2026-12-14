@@ -1,17 +1,17 @@
-import React from "react";
+// import React from "react";
 import "./Message.css";
 
 
 import React from 'react'
 
-const Message = ({Message , sender}) => {
+const Message = ({message , sender}) => {
   return (
     <div className={`message ${sender}`}>
         <div  className="message-avatar">
-            {sender === "user" ? "U" : "AI"}
+            {sender === "user" ? "User" : "AI"}
         </div>
         <div className="message-content">
-            <p>{Message}</p>
+            <p>{message}</p>
         </div>
     </div>
 

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Chatinput from "../chatinput/chatinput.jsx";
-// import Message from "../Message/message.jsx";
+import Message from "../Message/message.jsx";
 import "./ChatWindow.css";
 
 
@@ -34,6 +34,17 @@ const Chatwindow = () => {
       <div className="welcome-screen">
         <h1>How can I help you today?</h1>
         <p>Ask anything and let's explore together.</p>
+      </div>
+
+      <div className="messages-container">
+        {messages.map((mess, index) => (
+          <Message
+          key={index}
+          message={mess.message}
+          sender= {mess.sender}
+          />
+
+        ))}
       </div>
 
       <div className="chat-input-wrapper">

@@ -8,7 +8,11 @@ export const Chatinput = ({onSend}) => {
     const [input , setInput]= useState("")
 
     const inputHandler = ()=>{
-        onSend(input)
+      if(!input.trim()){
+        return
+      }
+        onSend(input);
+        setInput("");
     }
   return (
 
