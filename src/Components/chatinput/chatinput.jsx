@@ -1,9 +1,9 @@
-import React, { use } from "react"
+import React from "react"
 import { useState } from "react"
 import "./chatinput.css"
 
 
-export const Chatinput = ({onSend}) => {
+export const Chatinput = ({onSend}) => {  // onsend is a prob jo cht window sai aya hai
 
     const [input , setInput]= useState("")
 
@@ -20,6 +20,13 @@ export const Chatinput = ({onSend}) => {
      <div className="chat-input-container">
 
       <input
+
+      onKeyDown={(e)=>{
+        if(e.key === "Enter"){
+          inputHandler()
+        }
+      }}
+
         type="text"
         placeholder="Ask anything..."
         value= {input}

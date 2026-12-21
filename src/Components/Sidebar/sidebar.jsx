@@ -1,13 +1,17 @@
 import React from 'react'
 import "./sidebar.css"
 
-const Sidebar = () => {
+const Sidebar = ({onNewChat}) => {
+    // const handlenewChat = ()=>{
+    //     console.log("New chat is consoele")
+    // }
+
   return (
     <div className='sidebar'>
 
         <div className="sidebar-header">
             <h2>Your Ai Assitant</h2>
-            <button>+</button>
+            <button onClick={onNewChat}>+</button>
         </div>
 
         <div className="sidebar-content">
