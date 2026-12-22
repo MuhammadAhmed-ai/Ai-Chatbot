@@ -7,6 +7,10 @@ import "./ChatWindow.css";
 const Chatwindow = ({ newChatSignal}) => {
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [multipleChats , setmultipleChats] = useState([])
+  const [activechatid , setActiechatid]= useState([])
+  const [activeChatId, setActiveChatId] = useState(null);
+
 
   // const handleclearChat = ()=>{
   //   setMessages([])
@@ -14,11 +18,18 @@ const Chatwindow = ({ newChatSignal}) => {
 
   // }
 
+  useEffect(()=>{
+    setMessages([]),
+    setLoading(false)
+  }, [newChatSignal])
 
-  useEffect(() => {
-  setMessages([]);
-  setLoading(false);
-}, [newChatSignal]);
+// - useEffect component mein side effects handle karta hai.
+// - [newChatSignal] dependency array hai.
+// - Jab signal change hota hai, effect dobara run hota hai.
+// - setMessages([]) purani conversation clear karta hai.
+// - setLoading(false) typing indicator band karta hai.
+
+
   const handleSendMessage = (text) => {  // text mai user ka mess ata hai
     setLoading(true);
 
@@ -28,7 +39,40 @@ const Chatwindow = ({ newChatSignal}) => {
     };
 
     setMessages((prevMessages) => [...prevMessages, newMessage]);
+
+
+    const newChat = {
+      id: Date.now(),   //date.now is liye use kra bec yeh milisecond mai time chnag ekrt ahai or chat ko new id milego issay
+      title: "React Setup",
+      messages: []
+    }
+
+    setmultipleChats((prevChats)=>[
+      ...prevChats,
+      newChat
+    ])
+
   };
+
+
+
+  const createnewChat = ()=>{
+     const newChat = {
+      id: Date.now(),   //date.now is liye use kra bec yeh milisecond mai time chnag ekrt ahai or chat ko new id milego issay
+      title: "React Setup",
+      messages: []
+    }
+
+    setmultipleChats((prevChats)=>[
+      ...prevChats,
+      newChat
+    ])
+
+
+    setActiechatid(newChat.id)
+    setMessages([])
+
+  }
 
   return (
     <div className="chat-window">
